@@ -1,7 +1,7 @@
 ## Elevator Pitch
 Security without performance overhead. 
 Apply mitigations only where the bugs are. 
-The bugs in the unpopular path.
+The bugs are in the unpopular path.
 
 For more:
 [Paper](https://www.usenix.org/system/files/conference/atc17/atc17-li_yiwen.pdf) 
@@ -24,14 +24,23 @@ so the production kernel has selective CFI.
 
 ## Mitigations under Consideration
 ```txt
-https://www.kernel.org/doc/Documentation/security/self-protection.txt is the kernel documentation on it’s security goals.
+https://www.kernel.org/doc/Documentation/security/self-protection.txt 
+is the kernel documentation on it’s security goals.
 ```
-- Clang CFI 
-    - currently being worked on
-- Kernel CFI
-    - fairly recent [kernel adaptation](https://lwn.net/Articles/893164/) of CFI
+- Clang CFI / KCFI
+    - for a while, CFI schemes provided for user space by LLVM-project 
+was supported in the linux kernel 
+but has now been adapted into the kernel as KCFI (K for kernel)
+    - [LWN Article](https://lwn.net/Articles/893164/) discussing the KCFI patches
+    - [Clang website](https://clang.llvm.org/docs/ControlFlowIntegrity.html) reports 
+the overhead to be less than 1% which makes this mitigation unsuitable for us.
+    - This repository provides some PoC samples to play with regardless.
 - Shadow Call Stack 
-    - Deemed [too expensive/buggy](https://www.phoronix.com/news/LLVM-Drops-ShadowCallStack-x64) for x86_64 by the clang developers
+    - Deemed [too expensive/buggy](https://www.phoronix.com/news/LLVM-Drops-ShadowCallStack-x64) 
+for x86_64 by the clang developers
+    - [SafeStack](https://clang.llvm.org/docs/SafeStack.html), a later alternative seems to provide
+the same security guarantees but is not supported in the kernel currently. Even when supported,
+the overhead is reported at less than 0.1% which makes this unsuitable for our purposes.
 - KASAN/Bounds Checking
 
 ### Stack Canaries
